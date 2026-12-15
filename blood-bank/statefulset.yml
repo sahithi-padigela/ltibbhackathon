@@ -1,5 +1,4 @@
 
----
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -16,41 +15,43 @@ spec:
     metadata:
       labels:
         app: bankapp
+        app-role: bankapp-db
 
     spec:
       containers:
-      - name: bankapp-container
-        image: 312176462175.dkr.ecr.us-east-2.amazonaws.com/bank-app:dbimage
+        - name: bankapp-container
+          image: 312176462175.dkr.ecr.us-east-2.amazonaws.com/bank-app:dbimage
 
-        ports:
-        - containerPort: 3306
+          ports:
+            - containerPort: 3306
+              name: mysql
 
-        envFrom:
-        - secretRef:
-            name: bankapp-db-secret
-        - configMapRef:
-            name: bankapp-config
+          envFrom:
+            - secretRef:
+                name: bankapp-db-secret
+            - configMapRef:
+                name: bankapp-config
 
-        resources:
-          requests:
-            cpu: "100m"
-            memory: "128Mi"
-          limits:
-            cpu: "500m"
-            memory: "256Mi"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
 
-        volumeMounts:
-        - name: mysql-persistent-storage
-          mountPath: /var/lib/mysql
-          subPath: mysql-data
+          volumeMounts:
+            - name: mysql-persistent-storage
+              mountPath: /var/lib/mysql
+              subPath: mysql-data
 
   volumeClaimTemplates:
-  - metadata:
-      name: mysql-persistent-storage
-    spec:
-      storageClassName: gp3
-      accessModes:
-      - ReadWriteOnce
-      resources:
-        requests:
-          storage: 1Gi
+    - metadata:
+        name: mysql-persistent-storage
+      spec:
+        storageClassName: gp3
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
