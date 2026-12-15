@@ -1,14 +1,23 @@
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: mysqldb
 spec:
-  ClusterIP: None
+  clusterIP: None
   selector:
     app: bankapp-db
   ports:
     - protocol: TCP
       port: 3306
       targetPort: 3306
-  
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bankapp-config
+data:
+  DB_HOST: "mysqldb"
+  DB_PORT: "3306"
