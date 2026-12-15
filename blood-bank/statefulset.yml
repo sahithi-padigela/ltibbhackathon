@@ -5,7 +5,7 @@ kind: StatefulSet
 metadata:
   name: bankapp-statefulset
 spec:
-  serviceName: "bankapp-service"
+  serviceName: bankapp-service
   replicas: 1
 
   selector:
@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: bankapp-container
-        image: shaikmustafa/charan:db
+        image: 312176462175.dkr.ecr.us-east-2.amazonaws.com/bank-app:dbimage
 
         ports:
         - containerPort: 3306
