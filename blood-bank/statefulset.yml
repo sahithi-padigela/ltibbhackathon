@@ -1,3 +1,4 @@
+
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -6,24 +7,30 @@ metadata:
 spec:
   serviceName: "bankapp-service"
   replicas: 1
+
   selector:
     matchLabels:
       app: bankapp
+
   template:
     metadata:
       labels:
         app: bankapp
+
     spec:
       containers:
       - name: bankapp-container
         image: shaikmustafa/charan:db
+
         ports:
         - containerPort: 3306
+
         envFrom:
         - secretRef:
             name: bankapp-db-secret
         - configMapRef:
             name: bankapp-config
+
         resources:
           requests:
             cpu: "100m"
@@ -31,14 +38,18 @@ spec:
           limits:
             cpu: "500m"
             memory: "256Mi"
+
         volumeMounts:
         - name: mysql-persistent-storage
-          mountPath: /usr/share/nginx/html
+          mountPath: /var/lib/mysql
+
   volumeClaimTemplates:
   - metadata:
       name: mysql-persistent-storage
     spec:
-      accessModes: ["ReadWriteOnce"]
+      storageClassName: gp3
+      accessModes:
+      - ReadWriteOnce
       resources:
         requests:
-          storage: 1Gi 
+          storage: 1Gi
